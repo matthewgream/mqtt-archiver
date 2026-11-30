@@ -12,7 +12,6 @@ function initialise(_options) {
                 // snapshots/# (the wide camera's stills), and since 2026-11-28 weather/#, sensors/# (radiation) and server/# (mainview, the
                 // archive's server) - read from vader directly before. Every host's system/# too: read from vader, adsb and badtuna
                 // directly as well, each of their messages was archived twice (from August 2026 to 2026-11-28)
-                { server: 'mqtt://adsb.local:1883', topics: ['adsb/#', 'server/#'] },
                 // the LAN scan (devices scanner) is system/devices/scan, under system/#, since 2026-11-28 (devices/scan before)
                 // p1meter: the house's electricity meter (p1metertomqtt, /opt/p1metertomqtt), evoair: the ventilation unit
                 // (evoaira100sg3tomqtt, /opt/evoaira100sg3tomqtt) - sensors/p1meter and sensors/evoair until 2026-11-28; sensors/# is
@@ -27,13 +26,15 @@ function initialise(_options) {
                 // smarthq/#: the dish drawers - their state (retained), changes, requests (smarthqtomqtt, /opt/smarthqtomqtt)
                 // badtuna/#: the hot tub - its state (retained, plain text per field), the settings asked of it (display-mqtt on badtuna,
                 // /opt/badtuna/src/display-mqtt), over workshop's bridge
+                // adsb/#: the aircraft (tracking-adsb on adsb: the monitor's alerts, the analyser), over workshop's bridge since 2026-11-30
+                // (read from adsb directly before, with its server/# - it has none)
+                // caleon/#, thermia/caleon/#: the heating - the Caleon's decoded CAN (caleon2mqtt) and thermia-caleon's state, over
+                // workshop's bridge since 2026-11-30 (read from caleon-canbus directly before). So the archive reads workshop's broker
+                // alone, as the house console will
                 {
                     server: 'mqtt://localhost:1883',
-                    topics: ['snapshots/#', 'server/#', 'system/#', 'sensors/#', 'weather/#', 'p1meter/#', 'evoair/#', 'thermia/#', 'droplet-185C/state', 'droplet-185C/leak', 'plejd/#', 'zigbee/+', 'yale/#', 'lgthinq/#', 'smarthq/#', 'badtuna/#'],
+                    topics: ['snapshots/#', 'server/#', 'system/#', 'sensors/#', 'weather/#', 'p1meter/#', 'evoair/#', 'thermia/#', 'droplet-185C/state', 'droplet-185C/leak', 'plejd/#', 'zigbee/+', 'yale/#', 'lgthinq/#', 'smarthq/#', 'badtuna/#', 'adsb/#', 'caleon/#'],
                 },
-                // the heating: the Caleon's decoded CAN (caleon/#: caleon2mqtt) and thermia-caleon's state (thermia/caleon/state); its
-                // system/# comes over workshop's bridge
-                { server: 'mqtt://caleon-canbus.local:1883', topics: ['caleon/#', 'thermia/#'] },
             ],
             clientId: 'archiver-collector-' + Math.random().toString(16).slice(2, 8),
         },
