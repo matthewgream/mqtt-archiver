@@ -112,11 +112,11 @@ function archiverEnd() {
     }
 }
 
-function archiverProcess(topic, message) {
+function archiverProcess(topic, message, meta) {
     if (archiverLoaded) {
         __archiverExecute('process', (type, conf) => {
             if (conf.matches(topic)) {
-                conf.functions.process(topic, message);
+                conf.functions.process(topic, message, meta);
                 archiverExec[type].report.update(topic);
             }
             return false; // skip inbuilt call

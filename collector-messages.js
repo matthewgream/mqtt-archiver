@@ -194,7 +194,10 @@ async function messageMonthly() {
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 
-function messageStore(topic, payload) {
+// a retained copy handed again at a (re)subscription is kept (a change made while we were away would be lost otherwise),
+// but marked - last, so the fields before it stay where they are: "retained":true. Its timestamp is when we got it, not when
+// it was published
+function messageStore(topic, payload, meta) {
     const stream = __messageWriteStream();
     let parsedPayload;
     let isJson = false;
@@ -210,6 +213,7 @@ function messageStore(topic, payload) {
         payload: parsedPayload,
         type: isJson ? 'json' : 'string',
     };
+    if (meta?.retained) logEntry.retained = true;
     stream.write(JSON.stringify(logEntry) + '\n');
     return true;
 }
@@ -247,7 +251,7 @@ function messageEnd() {
 module.exports = {
     begin: messageBegin,
     end: messageEnd,
-    process: (topic, message) => messageStore(topic, message.toString()),
+    process: (topic, message, meta) => messageStore(topic, message.toString(), meta),
     monthly: messageMonthly,
 };
 

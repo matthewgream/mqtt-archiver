@@ -5,9 +5,11 @@ const mqtt = require('mqtt');
 
 let config = {};
 
-function mqttReceive(server, receiver, topic, message) {
+// retained: the broker's retained copy, handed to us at our (re)subscription - not news (a live message comes with the flag
+// clear, however it was published)
+function mqttReceive(server, receiver, topic, message, packet) {
     try {
-        receiver(topic, message);
+        receiver(topic, message, { retained: Boolean(packet?.retain) });
     } catch (e) {
         console.error(`mqtt: [${server.server}] receiver on '${topic}', error (exception):`, e);
     }
@@ -37,7 +39,7 @@ function mqttBegin(receiver) {
                 console.log(`mqtt: [${server.server}] connected`);
                 mqttSubscribe(server);
             });
-            if (receiver) server.client.on('message', (topic, message) => mqttReceive(server, receiver, topic, message));
+            if (receiver) server.client.on('message', (topic, message, packet) => mqttReceive(server, receiver, topic, message, packet));
             server.client.on('error', (error) => console.error(`mqtt: [${server.server}] error:`, error));
             server.client.on('offline', () => console.warn(`mqtt: [${server.server}] offline`));
             server.client.on('reconnect', () => console.log(`mqtt: [${server.server}] reconnect`));
