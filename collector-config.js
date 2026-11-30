@@ -31,9 +31,11 @@ function initialise(_options) {
                 // caleon/#, thermia/caleon/#: the heating - the Caleon's decoded CAN (caleon2mqtt) and thermia-caleon's state, over
                 // workshop's bridge since 2026-11-30 (read from caleon-canbus directly before). So the archive reads workshop's broker
                 // alone, as the house console will
+                // bastu/#: the sauna - its state as bastu's server has it (bastu/state, retained, on change), over workshop's bridge
+                // since 2026-11-30 (not the raw rs485/# and shelly/#)
                 {
                     server: 'mqtt://localhost:1883',
-                    topics: ['snapshots/#', 'server/#', 'system/#', 'sensors/#', 'weather/#', 'p1meter/#', 'evoair/#', 'thermia/#', 'droplet-185C/state', 'droplet-185C/leak', 'plejd/#', 'zigbee/+', 'yale/#', 'lgthinq/#', 'smarthq/#', 'badtuna/#', 'adsb/#', 'caleon/#'],
+                    topics: ['snapshots/#', 'server/#', 'system/#', 'sensors/#', 'weather/#', 'p1meter/#', 'evoair/#', 'thermia/#', 'droplet-185C/state', 'droplet-185C/leak', 'plejd/#', 'zigbee/+', 'yale/#', 'lgthinq/#', 'smarthq/#', 'badtuna/#', 'adsb/#', 'caleon/#', 'huuscon/#', 'bastu/#'],
                 },
             ],
             clientId: 'archiver-collector-' + Math.random().toString(16).slice(2, 8),
@@ -44,7 +46,7 @@ function initialise(_options) {
             timelapse: conf.STORAGE + '/timelapse',
         },
         topics: {
-            messages: ['weather/', 'sensors/', 'p1meter', 'evoair', 'server/', 'adsb/', 'system/', 'caleon/', 'thermia/', 'droplet-185C/', 'plejd/', 'zigbee/', 'yale/', 'lgthinq/', 'smarthq/', 'badtuna/'],
+            messages: ['weather/', 'sensors/', 'p1meter', 'evoair', 'server/', 'adsb/', 'system/', 'caleon/', 'thermia/', 'droplet-185C/', 'plejd/', 'zigbee/', 'yale/', 'lgthinq/', 'smarthq/', 'badtuna/', 'huuscon/', 'bastu/'],
             snapshots: ['snapshots/'],
         },
     };
