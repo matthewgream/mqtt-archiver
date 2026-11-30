@@ -9,9 +9,10 @@ function initialise(_options) {
         mqtt: {
             servers: [
                 // vader's topics all come over workshop's bridges (mosquitto's hostmon-bridge.conf), so they're taken from localhost:
-                // snapshots/# (the wide camera's stills), and since 2026-11-28 weather/#, sensors/# (radiation) and server/# (mainview, the
-                // archive's server) - read from vader directly before. Every host's system/# too: read from vader, adsb and badtuna
-                // directly as well, each of their messages was archived twice (from August 2026 to 2026-11-28)
+                // snapshots/# (the wide camera's stills), and since 2026-11-28 weather/#, sensors/# (radiation) - read from vader directly
+                // before. Not server/# (mainview's and the weather archive's server's own state: of no real meaning; the watchdog
+                // watches them), from 2026-11-30. Every host's system/# too: read from vader, adsb and badtuna directly as well, each
+                // of their messages was archived twice (from August 2026 to 2026-11-28)
                 // the LAN scan (devices scanner) is system/devices/scan, under system/#, since 2026-11-28 (devices/scan before)
                 // p1meter: the house's electricity meter (p1metertomqtt, /opt/p1metertomqtt), evoair: the ventilation unit
                 // (evoaira100sg3tomqtt, /opt/evoaira100sg3tomqtt) - sensors/p1meter and sensors/evoair until 2026-11-28; sensors/# is
@@ -33,9 +34,12 @@ function initialise(_options) {
                 // alone, as the house console will
                 // bastu/#: the sauna - its state as bastu's server has it (bastu/state, retained, on change), over workshop's bridge
                 // since 2026-11-30 (not the raw rs485/# and shelly/#)
+                // vader/vars: vader's mainview /vars (the stations, radiation, its interpretation, the aviation weather), as the
+                // house console reads it - httptomqtt on workshop, retained, on change (fetched every 30 s); archived from
+                // 2026-11-30 (not before, by choice then)
                 {
                     server: 'mqtt://localhost:1883',
-                    topics: ['snapshots/#', 'server/#', 'system/#', 'sensors/#', 'weather/#', 'p1meter/#', 'evoair/#', 'thermia/#', 'droplet-185C/state', 'droplet-185C/leak', 'plejd/#', 'zigbee/+', 'yale/#', 'lgthinq/#', 'smarthq/#', 'badtuna/#', 'adsb/#', 'caleon/#', 'huuscon/#', 'bastu/#'],
+                    topics: ['snapshots/#', 'system/#', 'sensors/#', 'weather/#', 'p1meter/#', 'evoair/#', 'thermia/#', 'droplet-185C/state', 'droplet-185C/leak', 'plejd/#', 'zigbee/+', 'yale/#', 'lgthinq/#', 'smarthq/#', 'badtuna/#', 'adsb/#', 'caleon/#', 'huuscon/#', 'bastu/#', 'vader/vars'],
                 },
             ],
             clientId: 'archiver-collector-' + Math.random().toString(16).slice(2, 8),
@@ -46,7 +50,7 @@ function initialise(_options) {
             timelapse: conf.STORAGE + '/timelapse',
         },
         topics: {
-            messages: ['weather/', 'sensors/', 'p1meter', 'evoair', 'server/', 'adsb/', 'system/', 'caleon/', 'thermia/', 'droplet-185C/', 'plejd/', 'zigbee/', 'yale/', 'lgthinq/', 'smarthq/', 'badtuna/', 'huuscon/', 'bastu/'],
+            messages: ['weather/', 'sensors/', 'p1meter', 'evoair', 'adsb/', 'system/', 'caleon/', 'thermia/', 'droplet-185C/', 'plejd/', 'zigbee/', 'yale/', 'lgthinq/', 'smarthq/', 'badtuna/', 'huuscon/', 'bastu/', 'vader/'],
             snapshots: ['snapshots/'],
         },
     };
