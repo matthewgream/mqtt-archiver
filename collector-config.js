@@ -35,7 +35,8 @@ function initialise(_options) {
                 // bastu/#: the sauna - its state as bastu's server has it (bastu/state, retained, on change), over workshop's bridge
                 // since 2026-11-30 (not the raw rs485/# and shelly/#)
                 // vader/vars: vader's mainview /vars (the stations, radiation, its interpretation, the aviation weather), as the
-                // house console reads it - httptomqtt on workshop, retained, on change (fetched every 30 s); archived from
+                // house console reads it - retained, on change (looked at every 30 s): published by mainview itself, over
+                // workshop's bridge (vader/#) from 2026-12-06 (httptomqtt on workshop fetched /vars before); archived from
                 // 2026-11-30 (not before, by choice then)
                 {
                     server: 'mqtt://localhost:1883',
