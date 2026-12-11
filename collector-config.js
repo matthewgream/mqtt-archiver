@@ -38,6 +38,10 @@ function initialise(_options) {
                 // house console reads it - retained, on change (looked at every 30 s): published by mainview itself, over
                 // workshop's bridge (vader/#) from 2026-12-06 (httptomqtt on workshop fetched /vars before); archived from
                 // 2026-11-30 (not before, by choice then)
+                // camera/#: the cameras' detections (annkescan, /opt/annkescan, here on workshop) - camera/wide, whether vehicles are
+                // at the wide camera, as each still comes (retained, every 30 s: also its heartbeat), and camera/detect/<YYYYMMDD>, the
+                // daily report of the clips pulled from the cameras' SD cards: per camera, those with people, animals, vehicles (06:00,
+                // not retained); archived from 2026-12-11
                 {
                     server: 'mqtt://localhost:1883',
                     topics: [
@@ -61,6 +65,7 @@ function initialise(_options) {
                         'huuscon/#',
                         'bastu/#',
                         'vader/vars',
+                        'camera/#',
                     ],
                 },
             ],
@@ -91,6 +96,7 @@ function initialise(_options) {
                 'huuscon/',
                 'bastu/',
                 'vader/',
+                'camera/',
             ],
             snapshots: ['snapshots/'],
         },
