@@ -42,6 +42,8 @@ function initialise(_options) {
                 // at the wide camera, as each still comes (retained, every 30 s: also its heartbeat), and camera/detect/<YYYYMMDD>, the
                 // daily report of the clips pulled from the cameras' SD cards: per camera, those with people, animals, vehicles (06:00,
                 // not retained); archived from 2026-12-11
+                // annke/#: the cameras' alarm (annkemqtt, /opt/annkemqtt, here on workshop) - each camera's state and sounds
+                // (annke/cameras/<name>, retained), its status, the requests (a sound sounded) and their answers; from 2026-12-11
                 {
                     server: 'mqtt://localhost:1883',
                     topics: [
@@ -66,6 +68,7 @@ function initialise(_options) {
                         'bastu/#',
                         'vader/vars',
                         'camera/#',
+                        'annke/#',
                     ],
                 },
             ],
@@ -97,6 +100,7 @@ function initialise(_options) {
                 'bastu/',
                 'vader/',
                 'camera/',
+                'annke/',
             ],
             snapshots: ['snapshots/'],
         },
