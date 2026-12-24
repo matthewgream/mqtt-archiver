@@ -23,6 +23,7 @@ function initialise(_options) {
                 // zigbee/+: the Zigbee devices' own topics (zigbee2mqtt, its base_topic zigbee - zigbee2mqtt/ until 2026-11-28; Förråd:
                 // temperature/humidity, smoke and heat detectors) - not bridge/... or .../availability
                 // yale/#: the front door lock - its state (retained), events, requests (yaletomqtt, /opt/yaletomqtt)
+                // fjaraskupan/#: the cooker hood - its state and status (retained), events, requests (fjaraskupantomqtt, on huuscon)
                 // lgthinq/#: the fridge and freezer - their state (retained), changes, alerts, requests (lgthinqtomqtt, /opt/lgthinqtomqtt)
                 // smarthq/#: the dish drawers - their state (retained), changes, requests (smarthqtomqtt, /opt/smarthqtomqtt)
                 // badtuna/#: the hot tub - its state (retained, plain text per field), the settings asked of it (display-mqtt on badtuna,
@@ -59,6 +60,7 @@ function initialise(_options) {
                         'plejd/#',
                         'zigbee/+',
                         'yale/#',
+                        'fjaraskupan/#',
                         'lgthinq/#',
                         'smarthq/#',
                         'badtuna/#',
@@ -93,6 +95,7 @@ function initialise(_options) {
                 'plejd/',
                 'zigbee/',
                 'yale/',
+                'fjaraskupan/',
                 'lgthinq/',
                 'smarthq/',
                 'badtuna/',
