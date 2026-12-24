@@ -45,6 +45,9 @@ function initialise(_options) {
                 // not retained); archived from 2026-12-11
                 // annke/#: the cameras' alarm (annkemqtt, /opt/annkemqtt, here on workshop) - each camera's state and sounds
                 // (annke/cameras/<name>, retained), its status, the requests (a sound sounded) and their answers; from 2026-12-11
+                // roomba/#: the vacuum, Hugo (roombatomqtt, /opt/roombatomqtt, here on workshop) - its state (activity, battery, bin,
+                // error, mission), device (battery health, lifetime counts, Wi-Fi) and settings (schedules, rooms), all retained, on
+                // change; its status, the requests and their answers; from 2026-12-24
                 {
                     server: 'mqtt://localhost:1883',
                     topics: [
@@ -71,6 +74,7 @@ function initialise(_options) {
                         'vader/vars',
                         'camera/#',
                         'annke/#',
+                        'roomba/#',
                     ],
                 },
             ],
@@ -104,6 +108,7 @@ function initialise(_options) {
                 'vader/',
                 'camera/',
                 'annke/',
+                'roomba/',
             ],
             snapshots: ['snapshots/'],
         },
