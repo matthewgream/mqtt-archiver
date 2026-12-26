@@ -48,6 +48,9 @@ function initialise(_options) {
                 // roomba/#: the vacuum, Hugo (roombatomqtt, /opt/roombatomqtt, here on workshop) - its state (activity, battery, bin,
                 // error, mission), device (battery health, lifetime counts, Wi-Fi) and settings (schedules, rooms), all retained, on
                 // change; its status, the requests and their answers; from 2026-12-24
+                // tuya/#: the devices on Tuya plugs - the pole's PoE switch, the printer (tuyatomqtt, /opt/tuyatomqtt, here on
+                // workshop, locally: no cloud) - each one's state, power and settings (retained, on change and hourly), its events
+                // (switched, available, the answers to requests), the requests, its status; from 2026-12-26
                 {
                     server: 'mqtt://localhost:1883',
                     topics: [
@@ -75,6 +78,7 @@ function initialise(_options) {
                         'camera/#',
                         'annke/#',
                         'roomba/#',
+                        'tuya/#',
                     ],
                 },
             ],
@@ -109,6 +113,7 @@ function initialise(_options) {
                 'camera/',
                 'annke/',
                 'roomba/',
+                'tuya/',
             ],
             snapshots: ['snapshots/'],
         },
